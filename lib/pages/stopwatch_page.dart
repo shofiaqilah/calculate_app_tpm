@@ -10,15 +10,13 @@ class StopwatchPage extends StatefulWidget {
 
 class _StopwatchPageState extends State<StopwatchPage> {
   String formatTime(int seconds) {
-    int hours = seconds ~/ 3600;
     int minutes = (seconds % 3600) ~/ 60;
     int remainingSeconds = seconds % 60;
 
-    String hourStr = hours.toString().padLeft(2, '0');
     String minStr = minutes.toString().padLeft(2, '0');
     String secStr = remainingSeconds.toString().padLeft(2, '0');
 
-    return "$hourStr:$minStr:$secStr";
+    return "$minStr:$secStr";
   }
 
   int seconds = 0;
