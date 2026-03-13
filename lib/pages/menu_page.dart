@@ -4,6 +4,7 @@ import 'package:calculate_app/pages/hitung_luas.dart';
 import 'package:calculate_app/pages/login_page.dart';
 import 'package:calculate_app/pages/operasi_page.dart';
 import 'package:calculate_app/pages/stopwatch_page.dart';
+import 'package:calculate_app/pages/tanggal_page.dart';
 import 'package:flutter/material.dart';
 
 class MenuPage extends StatefulWidget {
@@ -99,6 +100,10 @@ class _MenuPageState extends State<MenuPage> {
               text: "Stopwatch",
               page: StopwatchPage(),
             ),
+            menuButton(
+              icon: Icons.calendar_month, 
+              text: "Penanggalan", 
+              page: TanggalPage())
           ],
         ),
         // child: Center(
