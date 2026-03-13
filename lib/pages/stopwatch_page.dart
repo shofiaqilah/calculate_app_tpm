@@ -10,16 +10,18 @@ class StopwatchPage extends StatefulWidget {
 
 class _StopwatchPageState extends State<StopwatchPage> {
   String formatTime(int seconds) {
+    int hours = (seconds % 36000) ~/ 60;
     int minutes = (seconds % 3600) ~/ 60;
     int remainingSeconds = seconds % 60;
 
+    String hourStr = hours.toString().padLeft(2, '0');
     String minStr = minutes.toString().padLeft(2, '0');
     String secStr = remainingSeconds.toString().padLeft(2, '0');
 
-    return "$minStr:$secStr";
+    return "$hourStr:$minStr:$secStr";
   }
 
-  int seconds = 0;
+  int seconds = 3700;
   Timer? timer;
   bool isRunning = false;
 
@@ -67,7 +69,7 @@ class _StopwatchPageState extends State<StopwatchPage> {
               style: TextStyle(
                 fontSize: 50,
                 fontFamily: 'RobotoMono',
-                fontWeight: FontWeight.bold
+                fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(height: 30),
@@ -84,42 +86,37 @@ class _StopwatchPageState extends State<StopwatchPage> {
               ),
               child: Text(
                 "Start",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
             SizedBox(height: 15),
             ElevatedButton(
               onPressed: isRunning ? stopTimer : null,
-              style: ElevatedButton.styleFrom( 
-                backgroundColor: Colors.brown[500], 
-                foregroundColor: Colors.white, 
-                disabledBackgroundColor: Colors.grey[400], 
-                disabledForegroundColor: Colors.white, 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.brown[500],
+                foregroundColor: Colors.white,
+                disabledBackgroundColor: Colors.grey[400],
+                disabledForegroundColor: Colors.white,
                 minimumSize: Size(100, 55),
-                ), child: Text(
-                  "Stop",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold
-                  ),
-                ),
+              ),
+              child: Text(
+                "Stop",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
             ),
             SizedBox(height: 15),
-            ElevatedButton(onPressed: resetTimer, 
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red[600],
-              foregroundColor: Colors.white,
-              minimumSize: Size(100, 55),
+            ElevatedButton(
+              onPressed: resetTimer,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red[600],
+                foregroundColor: Colors.white,
+                minimumSize: Size(100, 55),
+              ),
+              child: Text(
+                "Reset",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
             ),
-            child: Text(
-              "Reset",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold
-              ),)),
           ],
         ),
       ),

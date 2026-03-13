@@ -53,112 +53,114 @@ class _HitungLuasState extends State<HitungLuas> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            Card(
-              elevation: 2,
-              color: Colors.brown[50],
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: Colors.brown.shade200, width: 1)
-              ),
-              child: Padding(padding: EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.info_outline,
-                        color: Colors.brown[700],
-                        size: 20,
-                      ),
-                      SizedBox(width: 0),
-                      Text(
-                        "Cara Kerja",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.brown[800],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Card(
+                elevation: 2,
+                color: Colors.brown[50],
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: Colors.brown.shade200, width: 1)
+                ),
+                child: Padding(padding: EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          color: Colors.brown[700],
+                          size: 20,
+                        ),
+                        SizedBox(width: 0),
+                        Text(
+                          "Cara Kerja",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.brown[800],
+                            )
                           )
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      "- Pilih jenis bangun ruang (segitiga/segiempat/kerucut)",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.brown[700],
+                        ],
                       ),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      "- Masukkan ukuran yang diminta",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.brown[700]
+                      SizedBox(height: 12),
+                      Text(
+                        "- Pilih jenis bangun ruang (segitiga/segiempat/kerucut)",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.brown[700],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      "- Tekan hitung untuk melihat hasil",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.brown[700]
+                      SizedBox(height: 12),
+                      Text(
+                        "- Masukkan ukuran yang diminta",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.brown[700]
+                        ),
                       ),
-                    )
-                  ],
+                      SizedBox(height: 12),
+                      Text(
+                        "- Tekan hitung untuk melihat hasil",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.brown[700]
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
-            ),
-            DropdownButton<String>(
-              value: selectedShape,
-              items: const [
-                DropdownMenuItem(value: "Segitiga", child: Text("Segitiga")),
-                DropdownMenuItem(value: "Segiempat", child: Text("Segiempat")),
-                DropdownMenuItem(value: "Kerucut", child: Text("Kerucut")),
-              ],
-              onChanged: (value) {
-                setState(() {
-                  selectedShape = value!;
-                });
-              },
-            ),
-            TextField(
-              controller: a,
-              decoration: const InputDecoration(
-                labelText: "Alas/lebar/jari-jari",
+              DropdownButton<String>(
+                value: selectedShape,
+                items: const [
+                  DropdownMenuItem(value: "Segitiga", child: Text("Segitiga")),
+                  DropdownMenuItem(value: "Segiempat", child: Text("Segiempat")),
+                  DropdownMenuItem(value: "Kerucut", child: Text("Kerucut")),
+                ],
+                onChanged: (value) {
+                  setState(() {
+                    selectedShape = value!;
+                  });
+                },
               ),
-              keyboardType: TextInputType.number,
-            ),
-            TextField(
-              controller: b,
-              decoration: const InputDecoration(
-                labelText: "Tinggi/panjang",
-                hintText: 'Kerucut tidak perlu mengisi ini',
+              TextField(
+                controller: a,
+                decoration: const InputDecoration(
+                  labelText: "Alas/lebar/jari-jari",
+                ),
+                keyboardType: TextInputType.number,
               ),
-              keyboardType: TextInputType.number,
-            ),
-            TextField(
-              controller: c,
-              decoration: const InputDecoration(labelText: "Tinggi Piramid"),
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: hitung,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.brown[400],
-              ), 
-              child: const Text(
-                "Hitung",
-                style: TextStyle(color: Colors.white),),),
-            const SizedBox(height: 20),
-            Text("Hasil:", style: const TextStyle(fontSize: 22)),
-            Text("Volume: $volume", style: const TextStyle(fontSize: 15)),
-            Text("Luas Permukaan: $luas", style: const TextStyle(fontSize: 15)),
-          ],
+              TextField(
+                controller: b,
+                decoration: const InputDecoration(
+                  labelText: "Tinggi/panjang",
+                  hintText: 'Kerucut tidak perlu mengisi ini',
+                ),
+                keyboardType: TextInputType.number,
+              ),
+              TextField(
+                controller: c,
+                decoration: const InputDecoration(labelText: "Tinggi Piramid"),
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: hitung,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.brown[400],
+                ), 
+                child: const Text(
+                  "Hitung",
+                  style: TextStyle(color: Colors.white),),),
+              const SizedBox(height: 20),
+              Text("Hasil:", style: const TextStyle(fontSize: 22)),
+              Text("Volume: $volume", style: const TextStyle(fontSize: 15)),
+              Text("Luas Permukaan: $luas", style: const TextStyle(fontSize: 15)),
+            ],
+          ),
         ),
       ),
     );
